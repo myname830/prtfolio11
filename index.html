@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princess ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:radial-gradient(circle at top,#2b0040,#000);
+  color:#fff;
+  font-family:'Cinzel', serif;
+  overflow-x:hidden;
+}
+
+/* صفحة الدخول */
+#loginPage{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.title{
+  font-family:'Great Vibes', cursive;
+  font-size:60px;
+  color:#ffd700;
+  text-shadow:0 0 25px #ffcc66;
+}
+
+.crown{
+  display:block;
+  font-size:30px;
+  margin-bottom:-10px;
+}
+
+.highlight{
+  color:#ff69b4;
+  text-shadow:0 0 15px #ffcc66,0 0 25px #ffd700;
+}
+
+input{
+  padding:12px 20px;
+  border-radius:30px;
+  border:none;
+  width:220px;
+  text-align:center;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ffd700,#ff69b4);
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* المحتوى */
+#mainContent{
+  display:none;
+  padding:60px 20px;
+  text-align:center;
+}
+
+#counter{
+  position:fixed;
+  top:20px;
+  right:20px;
+  font-size:18px;
+  font-weight:bold;
+  color:#ffd700;
+  background:rgba(255,215,0,0.15);
+  padding:12px 20px;
+  border-radius:30px;
+  box-shadow:0 0 25px #ffcc66;
+  z-index:999;
+}
+
+.story{
+  max-width:850px;
+  margin:40px auto;
+  font-size:24px;
+  line-height:2;
+  font-family:'Great Vibes', cursive;
+  color:#ffd700;
+  min-height:200px;
+}
+
+.video-section{
+  margin:50px auto;
+  width:80%;
+  max-width:700px;
+  border-radius:20px;
+  box-shadow:0 0 40px #ffd700;
+  overflow:hidden;
+  display:none;
+}
+
+/* فوانيس واقعية */
+.lantern{
+  position:fixed;
+  bottom:-150px;
+  width:40px;
+  height:60px;
+  background:linear-gradient(to bottom,#ffd27f,#ff9f1c);
+  border-radius:12px 12px 8px 8px;
+  box-shadow:
+    0 0 20px rgba(255,200,100,0.8),
+    0 0 40px rgba(255,180,50,0.6),
+    0 0 80px rgba(255,150,0,0.4);
+  animation:floatUp linear infinite;
+  opacity:0.9;
+  filter:blur(0.3px);
+}
+
+.lantern::before{
+  content:'';
+  position:absolute;
+  top:15px;
+  left:50%;
+  transform:translateX(-50%);
+  width:12px;
+  height:12px;
+  background:#fff6b0;
+  border-radius:50%;
+  box-shadow:
+    0 0 15px #fff6b0,
+    0 0 30px #ffd27f,
+    0 0 50px #ffb347;
+}
+
+.lantern::after{
+  content:'';
+  position:absolute;
+  bottom:-8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:18px;
+  height:10px;
+  background:#cc7a00;
+  border-radius:4px;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) translateX(0) scale(0.8);
+    opacity:0;
+  }
+  10%{opacity:1;}
+  50%{
+    transform:translateY(-60vh) translateX(20px) scale(1);
+  }
+  100%{
+    transform:translateY(-130vh) translateX(-30px) scale(1.1);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="loginPage">
+<h1 class="title">
+<span class="crown">👑</span><br>
+Welcome, <span class="highlight">Samsouma</span> ✨
+</h1>
+<h2>Enter the password, my princess</h2>
+<input type="password" id="password">
+<br>
+<button onclick="checkPassword()">Enter</button>
+</div>
+
+<div id="mainContent">
+  <div class="story" id="storyText"></div>
+
+  <div class="video-section" id="video1">
+    <h2 style="margin-bottom:15px;">A Message From My Heart 💜</h2>
+    <iframe width="100%" height="315" src="https://www.youtube-nocookie.com/embed/VsgkIxyf868" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+
+<div id="counter">Loading...</div>
+
+<script>
+const correctPassword="8/3";
+
+function checkPassword(){
+  if(document.getElementById("password").value===correctPassword){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("mainContent").style.display="block";
+    createLanterns();
+    typeWriter();
+  }else{
+    alert("Wrong password 👑");
+  }
+}
+
+function updateCounter(){
+  const startDate=new Date(2025,1,27,0,0,0);
+  const now=new Date();
+  const diff=now-startDate;
+
+  const days=Math.floor(diff/(1000*60*60*24));
+  const hours=Math.floor((diff/(1000*60*60))%24);
+  const minutes=Math.floor((diff/(1000*60))%60);
+  const seconds=Math.floor((diff/1000)%60);
+
+  document.getElementById("counter").innerHTML=
+  `${days} Days 💕 ${hours} Hours 💫 ${minutes} Minutes 💖 ${seconds} Seconds`;
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+const text=`سمسومه روح قلباي حبيت اعملك حاجه مختلفه ومش مرتب هقول ايه والله بس انا مبسوط بيكي مبسوط انك في حياتي فعلا مش كلام وخلاص...
+
+انتي جيتي كده من غير ما احس وبقيتي جزء من يومي من تفكيري وحتي مودي والله العظيم بقيت أفتح الموبايل ادور عليكي واستنى كلامك...
+
+انا بحبك عشان انتي على طبيعتك وروحك بطريقه كلامك اللي ساعات بتستفزني بس مش مشكله كله يهون لي اجلك...
+
+اول عيد حب لينا مع بعض مكنتش متخيل حد يعمل فيا كدا بس الحقيقة انك فارقه معايا جامد ووجودك مطمني بطريقة غريبه...
+
+وانا متمسك بيكي اكتر ما بتخيل وجودك فارق معايا ومش كلام وخلاص بقيت بحاول اكون احسن عشانك...
+
+قلبك نضيف ودغري مبتحوريش...
+
+خليكي زي ما انتي...
+
+عشان انا حبيتك كده ومش عايز منك غير انك تفضلي انتي 💜`;
+
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("storyText").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeWriter,55);
+  }else{
+    document.getElementById("video1").style.display="block";
+  }
+}
+
+function createLanterns(){
+  for(let i=0;i<40;i++){
+    let lantern=document.createElement("div");
+    lantern.classList.add("lantern");
+    lantern.style.left=Math.random()*100+"vw";
+    lantern.style.animationDuration=(12+Math.random()*10)+"s";
+    lantern.style.animationDelay=Math.random()*8+"s";
+    lantern.style.opacity=0.6 + Math.random()*0.4;
+    lantern.style.transform=`scale(${0.7 + Math.random()*0.6})`;
+    document.body.appendChild(lantern);
+  }
+}
+</script>
+
+</body>
+</html>
